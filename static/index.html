@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation Assistant</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__icon">✦</div>
+      <div>
+        <h1 class="brand__title">Documentation Assistant</h1>
+        <p class="brand__sub">Turn raw meeting &amp; interview notes into polished documents</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- INPUT -->
+    <section class="card">
+      <div class="card__head">
+        <span class="card__label">Raw notes</span>
+        <button id="sampleBtn" class="linkbtn" type="button">Load sample</button>
+      </div>
+
+      <textarea id="notesInput" class="notes" spellcheck="false"
+        placeholder="Paste meeting notes, interview notes, a transcript, or scattered bullet points here..."></textarea>
+
+      <div class="controls">
+        <label class="field">
+          <span>Document type</span>
+          <select id="docType">
+            <option>Auto-detect</option>
+            <option>Meeting Minutes</option>
+            <option>Interview Summary</option>
+            <option>Project Update</option>
+            <option>Decision Log</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Audience</span>
+          <select id="audience">
+            <option>Internal</option>
+            <option>Executive</option>
+            <option>Client</option>
+            <option>Team</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Tone</span>
+          <select id="tone">
+            <option>Neutral, professional</option>
+            <option>Formal</option>
+            <option>Concise</option>
+            <option>Detailed</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="generateBtn" class="primary" type="button">Generate document</button>
+      <p class="fineprint">The AI never invents facts — anything unclear is flagged for clarification.</p>
+    </section>
+
+    <!-- OUTPUT -->
+    <section class="card">
+      <div class="card__head">
+        <span class="card__label">Document</span>
+        <div class="exports" id="exports" hidden>
+          <button id="pdfBtn" class="ghost" type="button">Download PDF</button>
+          <button id="docxBtn" class="ghost" type="button">Download Word</button>
+        </div>
+      </div>
+
+      <div id="page" class="page">
+        <div id="empty" class="empty">
+          <div class="empty__icon">▤</div>
+          <p>Your structured document will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
